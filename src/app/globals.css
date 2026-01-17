@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
+@theme {
+  --color-navy: #0B1426;
+  --color-navy-50: #1A2B4A;
+  --color-navy-100: #15243E;
+  --color-navy-200: #0F1D32;
+  --color-navy-300: #0B1426;
+  --color-navy-400: #070E1A;
+  --color-navy-500: #03080E;
+  
+  --color-gold: #D4AF37;
+  --color-gold-50: #F4E4BC;
+  --color-gold-100: #EFD9A3;
+  --color-gold-200: #E5C870;
+  --color-gold-300: #D4AF37;
+  --color-gold-400: #B8860B;
+  --color-gold-500: #9A6F08;
+  
+  --font-family-serif: var(--font-playfair), serif;
+  --font-family-sans: var(--font-inter), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: 255 255 255;
+  --muted: 156 163 175;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body, #__next {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-gold);
+  background-color: var(--color-navy);
+  background-image: 
+    /* Constellation patterns */
+    radial-gradient(2px 2px at 20px 30px, var(--color-gold), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--color-gold), transparent),
+    radial-gradient(2px 2px at 160px 30px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 200px 60px, var(--color-gold), transparent),
+    radial-gradient(2px 2px at 250px 20px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 300px 50px, var(--color-gold), transparent),
+    radial-gradient(2px 2px at 350px 80px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 400px 30px, var(--color-gold), transparent),
+    /* Subtle galaxy texture */
+    linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.02) 50%, transparent 70%);
+  background-size: 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 500px 500px, 100px 100px;
+  background-attachment: fixed;
+}
+
+.card {
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, rgba(11, 20, 38, 0.9) 0%, rgba(11, 20, 38, 0.7) 100%);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(212, 175, 55, 0.1),
+    0 0 20px rgba(212, 175, 55, 0.1);
+}
+
+.mystical-border {
+  position: relative;
+}
+
+.mystical-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--color-gold), transparent, var(--color-gold));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.constellation-bg {
+  background-image: 
+    /* Ursa Major pattern */
+    radial-gradient(1px 1px at 50px 50px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 70px 60px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 90px 50px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 110px 70px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 130px 60px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 150px 80px, var(--color-gold), transparent),
+    radial-gradient(1px 1px at 170px 70px, var(--color-gold), transparent);
+  background-size: 200px 200px;
 }
