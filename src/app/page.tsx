@@ -21,7 +21,6 @@ export default function HomePage() {
   
   // Advanced features state
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [birthData, setBirthData] = useState<Partial<BirthData>>({});
   const [detailedHoroscope, setDetailedHoroscope] = useState<HoroscopeUnit | null>(null);
   const [advancedTarot, setAdvancedTarot] = useState<TarotSession | null>(null);
   const [selectedSpread, setSelectedSpread] = useState<string>("3-card");
@@ -536,7 +535,7 @@ export default function HomePage() {
                   textAlign: 'center',
                   fontFamily: 'var(--font-inter), sans-serif'
                 }}>
-                  Click "Draw Tarot" for a three-card spread
+                  Click &quot;Draw Tarot&quot; for a three-card spread
                 </p>
               ) : (
                 <div>
@@ -859,7 +858,7 @@ export default function HomePage() {
                         </h3>
                         
                         <div style={{ display: 'grid', gap: '1.5rem' }}>
-                          {detailedHoroscope.sections.map((section: any, index: number) => (
+                          {detailedHoroscope.sections.map((section: { id: string; title: string; content: string }) => (
                             <div key={section.id} style={{
                               background: 'rgba(11, 20, 38, 0.6)',
                               borderRadius: '0.75rem',
@@ -902,7 +901,7 @@ export default function HomePage() {
                         </ul>
                       </div>
                       <div>
-                        <h4 style={{ color: '#D4AF37', marginBottom: '0.5rem', fontSize: '0.875rem' }}>DON'T:</h4>
+                        <h4 style={{ color: '#D4AF37', marginBottom: '0.5rem', fontSize: '0.875rem' }}>DON&apos;T:</h4>
                         <ul style={{ color: '#F4E4BC', fontSize: '0.75rem', paddingLeft: '1rem' }}>
                           {detailedHoroscope.tipsDont.map((tip, i) => (
                             <li key={i}>{tip}</li>

@@ -546,8 +546,8 @@ function generateReadingText(
     pentacles: cards.filter(c => c.suit === 'pentacles').length
   };
   
-  // Analyze the dominant energy
-  const dominantSuit = Object.entries(suitCounts).reduce((a, b) => suitCounts[a[0]] > suitCounts[b[0]] ? a : b);
+  // Analyze the dominant energy (reserved for future use)
+  // const dominantSuit = Object.entries(suitCounts).reduce((a, b) => suitCounts[a[0]] > suitCounts[b[0]] ? a : b);
   
   // Generate direct, specific insights
   if (spread.name === 'relationship') {
@@ -555,7 +555,7 @@ function generateReadingText(
     const them = cards[1];
     const dynamic = cards[2];
     const communication = cards[3];
-    const emotional = cards[4];
+    // const emotional = cards[4];
     const challenges = cards[5];
     const advice = cards[6];
     

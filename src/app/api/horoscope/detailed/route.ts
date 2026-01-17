@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       text: translateText(horoscope.text || '', lang),
       tipsDo: translateList(horoscope.tipsDo, lang),
       tipsDont: translateList(horoscope.tipsDont, lang),
-      sections: (horoscope.sections || []).map((s: any) => ({
+      sections: (horoscope.sections || []).map((s: { id: string; title: string; content: string }) => ({
         ...s,
         title: translateText(s.title, lang),
         content: translateText(s.content, lang)

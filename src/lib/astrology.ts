@@ -1,4 +1,4 @@
-import type { BirthData, ChartPoint, Aspect, NatalChart } from './types';
+import type { BirthData, ChartPoint, Aspect, NatalChart, HoroscopeUnit } from './types';
 
 // Simplified natal chart computation (in production, use Swiss Ephemeris)
 export function computeNatalChart(birthData: BirthData): NatalChart {
@@ -69,7 +69,7 @@ function calculateAspects(points: ChartPoint[]): Aspect[] {
           aspects.push({
             a: pointA.key,
             b: pointB.key,
-            type: aspectType.name as any,
+            type: aspectType.name as Aspect['type'],
             orb: Math.abs(angle - aspectType.angle),
             exact: Math.abs(angle - aspectType.angle) <= 1
           });
@@ -115,7 +115,7 @@ export function generateDetailedHoroscope(
   sign: string, 
   scope: 'daily'|'weekly'|'monthly'|'yearly',
   startDate: string
-): any {
+): Omit<HoroscopeUnit, 'text'> {
   const now = new Date();
   const start = new Date(startDate);
   const end = new Date(start);
@@ -249,38 +249,6 @@ function getLuckyColor(sign: string): string {
   return colors[sign] || 'Gold';
 }
 
-function generateHoroscopeText(sign: string, scope: string, scores: any, keyDates: string[]): string {
-  const scopeText = scope === 'weekly' ? 'this week' : 'this month';
-  const highScore = Object.entries(scores).reduce((a, b) => scores[a[0]] > scores[b[0]] ? a : b);
-  const lowScore = Object.entries(scores).reduce((a, b) => scores[a[0]] < scores[b[0]] ? a : b);
-  
-  // Get sign-specific insights
-  const signInsights = getSignInsights(sign);
-  
-  let text = `As a ${sign}, ${scopeText} brings ${signInsights.general} opportunities for growth and transformation. `;
-  
-  // Add score-based insights
-  if (scores[highScore[0]] >= 85) {
-    text += `Your ${highScore[0]} sector is exceptionally strong (${scores[highScore[0]]}/100), with planetary transits powerfully supporting your natural ${sign} tendencies. `;
-  } else if (scores[highScore[0]] >= 75) {
-    text += `Your ${highScore[0]} sector is particularly strong (${scores[highScore[0]]}/100), with favorable cosmic energy supporting your natural ${sign} tendencies. `;
-  } else {
-    text += `Your ${highScore[0]} sector shows good potential (${scores[highScore[0]]}/100), with moderate cosmic support for your natural ${sign} tendencies. `;
-  }
-  
-  // Add low score warning
-  if (scores[lowScore[0]] < 60) {
-    text += `However, your ${lowScore[0]} sector may need extra attention (${scores[lowScore[0]]}/100), so focus on balancing this area of your life. `;
-  }
-  
-  text += `\n\nThe cosmic energy ${signInsights.energy} taking calculated risks and trusting your intuition. Key dates to watch include ${keyDates[0]} and ${keyDates[1]}, when important decisions may present themselves.`;
-  
-  text += `\n\nYour ruling planet's current position suggests ${signInsights.advice}. Use this period to align your actions with your deeper values and long-term vision. The stars encourage ${signInsights.encouragement}, especially in areas where you've been working toward specific goals.`;
-  
-  text += `\n\nRemember that astrology provides guidance, not destiny. Your free will and conscious choices remain the most powerful forces in shaping your experience.`;
-  
-  return text;
-}
 
 // Get sign-specific insights for more personalized text
 function getSignInsights(sign: string) {
@@ -368,7 +336,7 @@ function getSignInsights(sign: string) {
 }
 
 // Generate comprehensive horoscope sections
-function generateHoroscopeSections(sign: string, scope: string, start: Date, end: Date, random: () => number): any[] {
+function generateHoroscopeSections(sign: string, scope: string, start: Date, end: Date, random: () => number): Array<{ id: string; title: string; content: string }> {
   const sections = [
     {
       id: 'celestial',
@@ -685,7 +653,7 @@ The minor limits suggest that this period will be particularly significant for $
 }
 
 // Generate overall summary of the horoscope reading
-function generateOverallSummary(sign: string, scope: string, scores: any, random: () => number): string {
+function generateOverallSummary(sign: string, scope: string, scores: { love: number; career: number; wealth: number; health: number }, random: () => number): string {
   const highestScore = Math.max(scores.love, scores.career, scores.wealth, scores.health);
   const lowestScore = Math.min(scores.love, scores.career, scores.wealth, scores.health);
   
@@ -696,8 +664,8 @@ function generateOverallSummary(sign: string, scope: string, scores: any, random
     health: 'physical well-being and vitality'
   };
   
-  const highestArea = Object.entries(scores).find(([_, score]) => score === highestScore)?.[0] || 'love';
-  const lowestArea = Object.entries(scores).find(([_, score]) => score === lowestScore)?.[0] || 'health';
+  const highestArea = Object.entries(scores).find(([, score]) => score === highestScore)?.[0] || 'love';
+  const lowestArea = Object.entries(scores).find(([, score]) => score === lowestScore)?.[0] || 'health';
   
   const scopeDescriptions = {
     daily: 'today brings',
@@ -721,7 +689,7 @@ The cosmic energy supports your natural ${sign} tendencies while encouraging ${r
 }
 
 // Generate practical suggestions for the horoscope reading
-function generateSuggestions(sign: string, scope: string, scores: any, random: () => number): string[] {
+function generateSuggestions(sign: string, scope: string, scores: { love: number; career: number; wealth: number; health: number }, random: () => number): string[] {
   const suggestions: string[] = [];
   
   // General suggestions based on sign
